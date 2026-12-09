@@ -7,6 +7,9 @@ export default function Home() {
       <Link href="/masuk" className="w-fit rounded-lg bg-slate-900 px-4 py-2.5 font-semibold text-white">
         Masuk
       </Link>
+      <Link href="/daftar" className="w-fit rounded-lg border border-emerald-900 px-4 py-2.5 font-semibold text-emerald-900">
+        Buat akun
+      </Link>
     </main>
   );
 }
