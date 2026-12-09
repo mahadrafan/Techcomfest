@@ -4,7 +4,7 @@ Narik Waras adalah aplikasi web yang sedang dikembangkan untuk membantu pengemud
 
 ## Status aplikasi
 
-Versi ini menyediakan halaman awal, login email dan kata sandi melalui Supabase Auth, serta beranda yang memerlukan sesi aktif. Akun untuk uji coba dibuat dari dashboard Supabase. Dari beranda, pengemudi dapat mengisi atau memperbarui Cek Waras hari ini.
+Versi ini menyediakan halaman awal, pendaftaran dan login email melalui Supabase Auth, serta beranda yang memerlukan sesi aktif. Dari beranda, pengemudi dapat mengisi atau memperbarui Cek Waras hari ini.
 
 Cek Waras versi awal menyimpan durasi tidur, tingkat kantuk, dan suasana hati setelah pengguna menyetujui penyimpanan. Isian tersimpan satu kali per akun per tanggal WIB dan hanya dapat dibaca oleh pemilik akun.
 
@@ -28,6 +28,7 @@ Aplikasi memakai Next.js App Router, TypeScript, Tailwind CSS, dan Supabase Auth
 | --- | --- |
 | `app/page.tsx` | Halaman awal (`/`). |
 | `app/masuk/` dan `app/beranda/` | Form masuk (`/masuk`) dan halaman setelah login (`/beranda`). |
+| `app/daftar/` dan `app/auth/callback/` | Form pendaftaran dan pemrosesan konfirmasi email. |
 | `app/cek-waras/` | Form cek harian dan penyimpanan isian di server. |
 | `app/narik/` | Penghitung waktu narik, kontrol sesi, dan rekap sesi terakhir. |
 | `app/auth/` | Proses masuk dan keluar di server. |
@@ -49,6 +50,7 @@ Isi `.env.local` dengan konfigurasi Supabase, lalu mulai server.
 | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL` | Project URL dari dashboard Supabase. |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Publishable key dari dashboard Supabase. |
+| `APP_URL` | URL HTTPS aplikasi jika sudah di-hosting. Biarkan kosong untuk localhost. |
 
 ```powershell
 npm.cmd run dev -- --hostname 127.0.0.1
@@ -60,9 +62,21 @@ Jika menyiapkan proyek Supabase baru, terapkan [migrasi Cek Waras](../../supabas
 
 Repositori menyertakan `.env.example` dengan nama variabel dan nilai kosong. Git mengabaikan `.env.local`. Supabase menyediakan publishable key untuk aplikasi klien. Simpan kata sandi, kunci admin Supabase, dan token akses di luar Git serta di luar variabel berawalan `NEXT_PUBLIC_`. [Panduan API key Supabase](https://supabase.com/docs/guides/getting-started/api-keys)
 
+## Mencoba pendaftaran setelah clone
+
+Untuk uji coba mandiri, jalankan Supabase lokal dari root repo setelah Docker berjalan.
+
+```powershell
+npx.cmd --yes supabase start
+```
+
+CLI menerapkan migrasi di folder `supabase/migrations`. Salin **Project URL** dan kunci **Publishable** dari output perintah tadi ke `apps/web/.env.local`, lalu jalankan web. Buka [halaman daftar](http://127.0.0.1:3000/daftar), isi email uji dan kata sandi minimal 8 karakter, lalu klik **Buat akun**. Pada stack lokal, akun langsung bisa masuk. [Panduan Supabase lokal](https://supabase.com/docs/guides/local-development)
+
+Untuk proyek Supabase bersama yang memakai konfirmasi email, aktifkan pendaftaran email dan tambah URL callback di **Authentication → URL Configuration**. Gunakan `http://127.0.0.1:3000/auth/callback` untuk uji lokal atau URL yang sama dengan `APP_URL` ditambah `/auth/callback` untuk hosting. Supabase perlu **custom SMTP** untuk mengirim konfirmasi ke alamat di luar tim Supabase. [Pengaturan redirect](https://supabase.com/docs/guides/auth/redirect-urls) · [Pengaturan SMTP](https://supabase.com/docs/guides/auth/auth-smtp)
+
 ## Menguji login
 
-1. Di dashboard Supabase, buka **Authentication → Users** dan buat akun uji email dengan kata sandi tersendiri. Konfirmasi akun uji dari dashboard.
+1. Buat akun uji dari halaman **Daftar**. Jika proyek memakai konfirmasi email, buka tautannya di browser yang sama.
 2. Masuk di [halaman login lokal](http://127.0.0.1:3000/masuk) dan pastikan aplikasi membuka `/beranda`.
 3. Muat ulang beranda untuk memeriksa sesi, lalu pilih **Keluar**. Saat sesi sudah berakhir, membuka `/beranda` langsung akan mengarahkanmu ke `/masuk`.
 
@@ -70,4 +84,4 @@ Jalankan `npm.cmd run lint` dan `npm.cmd run build` dari folder aplikasi untuk m
 
 ## Deploy ke Vercel
 
-Saat mengimpor repo, pilih framework **Next.js** dan atur **Root Directory** ke `apps/web`. Tambahkan dua variabel Supabase dari tabel di atas ke pengaturan environment proyek Vercel sebelum deploy. Ulangi uji login dan keluar pada URL hasil deploy. [Panduan deployment Vercel](https://vercel.com/docs/git)
+Saat mengimpor repo, pilih framework **Next.js** dan atur **Root Directory** ke `apps/web`. Tambahkan variabel Supabase dan `APP_URL` ke pengaturan environment proyek Vercel sebelum deploy. Ulangi uji daftar, login, dan keluar pada URL hasil deploy. [Panduan deployment Vercel](https://vercel.com/docs/git)

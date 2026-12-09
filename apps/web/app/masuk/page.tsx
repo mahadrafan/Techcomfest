@@ -7,6 +7,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 const messages = {
   input: "Isi email dan kata sandi.",
   credentials: "Tidak bisa masuk. Periksa email dan kata sandimu.",
+  confirmation: "Tautan konfirmasi belum bisa digunakan. Buka tautannya di browser yang kamu pakai untuk daftar.",
   unavailable: "Layanan masuk sedang bermasalah. Coba lagi sebentar.",
 };
 
@@ -23,7 +24,7 @@ async function LoginForm({ searchParams }: Pick<PageProps<"/masuk">, "searchPara
   }
 
   const { error } = await searchParams;
-  const message = error === "input" || error === "credentials" || error === "unavailable"
+  const message = error === "input" || error === "credentials" || error === "unavailable" || error === "confirmation"
     ? messages[error]
     : null;
 
@@ -65,6 +66,7 @@ export default function LoginPage({ searchParams }: PageProps<"/masuk">) {
       <Suspense fallback={<p>Menyiapkan halaman masuk…</p>}>
         <LoginForm searchParams={searchParams} />
       </Suspense>
+      <p className="text-sm text-slate-700">Belum punya akun? <Link href="/daftar" className="font-semibold text-emerald-900 underline">Daftar</Link></p>
     </main>
   );
 }
