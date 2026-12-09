@@ -4,18 +4,19 @@ Narik Waras adalah aplikasi web yang sedang dikembangkan untuk membantu pengemud
 
 ## Status aplikasi
 
-Versi ini menyediakan halaman awal, login email dan kata sandi melalui Supabase Auth, serta beranda yang memerlukan sesi aktif. Pengguna bisa keluar dari beranda. Akun untuk uji coba dibuat dari dashboard Supabase.
+Versi ini menyediakan halaman awal, login email dan kata sandi melalui Supabase Auth, serta beranda yang memerlukan sesi aktif. Akun untuk uji coba dibuat dari dashboard Supabase. Dari beranda, pengemudi dapat mengisi atau memperbarui Cek Waras hari ini.
+
+Cek Waras versi awal menyimpan durasi tidur, tingkat kantuk, dan suasana hati setelah pengguna menyetujui penyimpanan. Isian tersimpan satu kali per akun per tanggal WIB dan hanya dapat dibaca oleh pemilik akun.
 
 | Fitur dalam pengembangan | Tujuan |
 | --- | --- |
-| Cek Waras | Membantu pengemudi mencatat tidur, kantuk, dan suasana hati sebelum mulai narik. |
 | Narik dan Pulang Tenang | Mencatat sesi narik dan jeda, lalu menampilkan rekap singkat saat selesai. |
 | Jadwal Waras | Memberi saran kapan memulai, beristirahat, dan pulang berdasarkan kondisi serta kebiasaan pengemudi. |
 | Lega | Menyediakan latihan singkat dan akses bantuan saat pengemudi merasa terbebani. |
 | Kawan Waras | Membantu pengemudi memahami fitur dan menanyakan ringkasan aktivitasnya. |
 | Peringatan Waras | Mengingatkan pengemudi tentang waktu istirahat atau pulang melalui pemberitahuan singkat. |
 
-Alur penggunaan fitur dirancang untuk dipakai sebelum berangkat, saat berhenti, atau setelah selesai narik. Versi saat ini berfokus pada autentikasi.
+Alur penggunaan fitur dirancang untuk dipakai sebelum berangkat, saat berhenti, atau setelah selesai narik.
 
 ## Struktur aplikasi
 
@@ -25,6 +26,7 @@ Aplikasi memakai Next.js App Router, TypeScript, Tailwind CSS, dan Supabase Auth
 | --- | --- |
 | `app/page.tsx` | Halaman awal (`/`). |
 | `app/masuk/` dan `app/beranda/` | Form masuk (`/masuk`) dan halaman setelah login (`/beranda`). |
+| `app/cek-waras/` | Form cek harian dan penyimpanan isian di server. |
 | `app/auth/` | Proses masuk dan keluar di server. |
 | `lib/supabase/` dan `proxy.ts` | Konfigurasi klien Supabase di server dan pembaruan sesi. |
 
@@ -50,6 +52,8 @@ npm.cmd run dev -- --hostname 127.0.0.1
 ```
 
 Buka [Narik Waras di localhost](http://127.0.0.1:3000/). Di macOS atau Linux, gunakan `npm` sebagai pengganti `npm.cmd` dan `cp .env.example .env.local` untuk membuat konfigurasi pertama kali.
+
+Jika menyiapkan proyek Supabase baru, terapkan [migrasi Cek Waras](../../supabase/migrations/20261209000000_create_checkins.sql) untuk membuat tabel dan aturan RLS.
 
 Repositori menyertakan `.env.example` dengan nama variabel dan nilai kosong. Git mengabaikan `.env.local`. Supabase menyediakan publishable key untuk aplikasi klien. Simpan kata sandi, kunci admin Supabase, dan token akses di luar Git serta di luar variabel berawalan `NEXT_PUBLIC_`. [Panduan API key Supabase](https://supabase.com/docs/guides/getting-started/api-keys)
 

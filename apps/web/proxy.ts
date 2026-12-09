@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getSupabaseConfig } from "@/lib/supabase/config";
 
 export async function proxy(request: NextRequest) {
-  const isProtected = request.nextUrl.pathname === "/beranda";
+  const isProtected = request.nextUrl.pathname !== "/masuk";
   const supabaseConfig = getSupabaseConfig();
 
   if (!supabaseConfig) {
@@ -52,5 +52,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/masuk", "/beranda"],
+  matcher: ["/masuk", "/beranda", "/cek-waras"],
 };
