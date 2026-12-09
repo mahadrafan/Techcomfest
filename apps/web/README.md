@@ -8,9 +8,11 @@ Versi ini menyediakan halaman awal, login email dan kata sandi melalui Supabase 
 
 Cek Waras versi awal menyimpan durasi tidur, tingkat kantuk, dan suasana hati setelah pengguna menyetujui penyimpanan. Isian tersimpan satu kali per akun per tanggal WIB dan hanya dapat dibaca oleh pemilik akun.
 
+Narik mencatat sesi melalui **Mulai → Jeda → Lanjut → Selesai**. Halaman menampilkan waktu narik di luar jeda, waktu istirahat, dan rekap sesi terakhir.
+
 | Fitur dalam pengembangan | Tujuan |
 | --- | --- |
-| Narik dan Pulang Tenang | Mencatat sesi narik dan jeda, lalu menampilkan rekap singkat saat selesai. |
+| Pulang Tenang | Membantu pengemudi menutup hari dengan jeda napas setelah melihat rekap sesi narik. |
 | Jadwal Waras | Memberi saran kapan memulai, beristirahat, dan pulang berdasarkan kondisi serta kebiasaan pengemudi. |
 | Lega | Menyediakan latihan singkat dan akses bantuan saat pengemudi merasa terbebani. |
 | Kawan Waras | Membantu pengemudi memahami fitur dan menanyakan ringkasan aktivitasnya. |
@@ -27,6 +29,7 @@ Aplikasi memakai Next.js App Router, TypeScript, Tailwind CSS, dan Supabase Auth
 | `app/page.tsx` | Halaman awal (`/`). |
 | `app/masuk/` dan `app/beranda/` | Form masuk (`/masuk`) dan halaman setelah login (`/beranda`). |
 | `app/cek-waras/` | Form cek harian dan penyimpanan isian di server. |
+| `app/narik/` | Penghitung waktu narik, kontrol sesi, dan rekap sesi terakhir. |
 | `app/auth/` | Proses masuk dan keluar di server. |
 | `lib/supabase/` dan `proxy.ts` | Konfigurasi klien Supabase di server dan pembaruan sesi. |
 
@@ -53,7 +56,7 @@ npm.cmd run dev -- --hostname 127.0.0.1
 
 Buka [Narik Waras di localhost](http://127.0.0.1:3000/). Di macOS atau Linux, gunakan `npm` sebagai pengganti `npm.cmd` dan `cp .env.example .env.local` untuk membuat konfigurasi pertama kali.
 
-Jika menyiapkan proyek Supabase baru, terapkan [migrasi Cek Waras](../../supabase/migrations/20261209000000_create_checkins.sql) untuk membuat tabel dan aturan RLS.
+Jika menyiapkan proyek Supabase baru, terapkan [migrasi Cek Waras](../../supabase/migrations/20261209000000_create_checkins.sql) dan [migrasi Narik](../../supabase/migrations/20261209010000_create_shifts_and_breaks.sql) sesuai urutan nama file.
 
 Repositori menyertakan `.env.example` dengan nama variabel dan nilai kosong. Git mengabaikan `.env.local`. Supabase menyediakan publishable key untuk aplikasi klien. Simpan kata sandi, kunci admin Supabase, dan token akses di luar Git serta di luar variabel berawalan `NEXT_PUBLIC_`. [Panduan API key Supabase](https://supabase.com/docs/guides/getting-started/api-keys)
 

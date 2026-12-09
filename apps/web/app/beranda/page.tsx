@@ -35,7 +35,7 @@ function Icon({ name }: { name: IconName }) {
 }
 
 const features = [
-  { name: "Narik", icon: "road", tone: "teal", description: "Mulai dan akhiri sesi narik, catat jeda, dan lihat total waktu kerja." },
+  { name: "Narik", icon: "road", tone: "teal", href: "/narik" },
   { name: "Pulang Tenang", icon: "moon", tone: "indigo", description: "Tutup sesi dengan rekap singkat dan jeda napas setelah narik." },
   { name: "Jadwal Waras", icon: "calendar", tone: "amber", description: "Lihat saran waktu mulai, istirahat, dan pulang berdasarkan pola harianmu." },
   { name: "Lega", icon: "heart", tone: "rose", description: "Temukan latihan singkat dan pilihan bantuan ketika pikiran terasa berat." },
@@ -107,7 +107,13 @@ async function SignedInContent({ searchParams }: Pick<PageProps<"/beranda">, "se
             <section id="fitur" className={styles.features} aria-labelledby="fitur-heading">
               <h2 id="fitur-heading">Fitur lain</h2>
               <div className={styles.featureGrid}>
-                {features.map((feature) => (
+                {features.map((feature) => "href" in feature ? (
+                  <Link className={`${styles.feature} ${styles.featureLink}`} href={feature.href} key={feature.name} prefetch={false}>
+                    <span className={styles.featureIcon} data-tone={feature.tone}><Icon name={feature.icon} /></span>
+                    <span>{feature.name}</span>
+                    <span className={styles.chevron}><Icon name="arrow" /></span>
+                  </Link>
+                ) : (
                   <details className={styles.feature} key={feature.name}>
                     <summary>
                       <span className={styles.featureIcon} data-tone={feature.tone}><Icon name={feature.icon} /></span>
