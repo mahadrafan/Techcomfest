@@ -250,7 +250,8 @@
   background: #fff;
 }
 
-.feature summary {
+.feature summary,
+.featureLink {
   display: grid;
   grid-template-columns: 36px minmax(0, 1fr) 16px;
   align-items: center;
@@ -269,6 +270,7 @@
 }
 
 .feature summary:hover,
+.featureLink:hover,
 .feature[open] summary {
   background: #f2f7f0;
 }
