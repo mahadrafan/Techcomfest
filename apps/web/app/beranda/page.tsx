@@ -44,7 +44,7 @@ const features = [
   { name: "Lega", icon: "heart", tone: "rose", description: "Temukan latihan singkat dan pilihan bantuan ketika pikiran terasa berat." },
   { name: "Kawan Waras", icon: "chat", tone: "indigo", description: "Tanyakan cara pakai aplikasi atau minta ringkasan aktivitasmu." },
   { name: "Peringatan Waras", icon: "bell", tone: "amber", description: "Terima pengingat singkat untuk beristirahat atau pulang." },
-  { name: "Profil", icon: "person", tone: "teal", description: "Atur preferensi narik dan persetujuan penyimpanan datamu." },
+  { name: "Profil", icon: "person", tone: "teal", href: "/profil" },
   { name: "Komunitas", icon: "group", tone: "rose", description: "Lihat ringkasan kelompok yang ditampilkan dalam bentuk gabungan." },
 ] as const;
 

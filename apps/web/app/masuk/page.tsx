@@ -23,13 +23,14 @@ async function LoginForm({ searchParams }: Pick<PageProps<"/masuk">, "searchPara
     redirect("/beranda");
   }
 
-  const { error } = await searchParams;
+  const { error, status } = await searchParams;
   const message = error === "input" || error === "credentials" || error === "unavailable" || error === "confirmation"
     ? messages[error]
     : null;
 
   return (
     <form action={signIn} className="grid gap-4">
+      {status === "akun-dihapus" && <p role="status">Akun Narik Waras sudah dihapus.</p>}
       {message && <p role="alert" className="text-red-700">{message}</p>}
       <label className="grid gap-1">
         Email

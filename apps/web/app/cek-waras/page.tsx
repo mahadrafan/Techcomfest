@@ -145,6 +145,7 @@ async function CheckInContent({ searchParams }: Pick<PageProps<"/cek-waras">, "s
       {status === "tersimpan" && entry && <p role="status" className="rounded-xl bg-teal-50 p-3 text-teal-950">Cek Waras hari ini tersimpan.</p>}
       {status === "isian" && <p role="alert" className="rounded-xl bg-amber-50 p-3 text-amber-950">Periksa isian dan centang persetujuan untuk menyimpan.</p>}
       {status === "gagal" && <p role="alert" className="rounded-xl bg-amber-50 p-3 text-amber-950">Isian belum tersimpan. Coba lagi.</p>}
+      {status === "persetujuan" && <p role="alert" className="rounded-xl bg-amber-50 p-3 text-amber-950">Aktifkan kembali persetujuan data kesehatan di <Link className="underline" href="/profil">Profil</Link> agar isian bisa disimpan.</p>}
       {status === "skala-berubah" && <p role="alert" className="rounded-xl bg-amber-50 p-3 text-amber-950">Pilihan Cek Waras baru saja berubah. Isi ulang formulir ini untuk menyimpan.</p>}
       {status === "hari-berganti" && <p role="alert" className="rounded-xl bg-amber-50 p-3 text-amber-950">Tanggal sudah berganti. Isi Cek Waras untuk hari ini.</p>}
       {entry && (
