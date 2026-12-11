@@ -2,9 +2,12 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { signOut } from "@/app/auth/actions";
-import { dateInJakarta } from "@/app/cek-waras/fields";
+import { readTodayCheckIn } from "@/app/cek-waras/data";
+import { dateInJakarta, describeCheckIn } from "@/app/cek-waras/fields";
+import { CheckInIndicators } from "@/app/cek-waras/indicators";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import styles from "./dashboard.module.css";
+import { WeeklySummary } from "./weekly-summary";
 
 const iconPaths = {
   home: "M3 10l9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M9 21v-7h6v7",
@@ -60,11 +63,21 @@ async function SignedInContent({ searchParams }: Pick<PageProps<"/beranda">, "se
   }
 
   const now = new Date();
-  const [{ error }, checkIn] = await Promise.all([
+  const today = dateInJakarta(now);
+  const [{ error }, checkIn, activeShift] = await Promise.all([
     searchParams,
-    supabase.from("checkins").select("checkin_date")
-      .eq("user_id", userId).eq("checkin_date", dateInJakarta(now)).maybeSingle(),
+    readTodayCheckIn(supabase, userId, today),
+    supabase.from("shifts").select("id,breaks(ended_at)")
+      .eq("user_id", userId).is("ended_at", null).maybeSingle(),
   ]);
+  const values = checkIn.data ? describeCheckIn(checkIn.data) : null;
+  const paused = activeShift.data?.breaks.some((entry) => !entry.ended_at);
+  const action = activeShift.data
+    ? { href: "/narik", label: paused ? "Buka sesi yang dijeda" : "Buka sesi narik", title: paused ? "Kamu sedang jeda." : "Sesi narik sedang berjalan.", copy: "Buka sesi saat kamu sudah berhenti." }
+    : checkIn.data && !activeShift.error
+      ? { href: "/narik", label: "Mulai Narik", title: "Cek Waras sudah diisi.", copy: "Buka timer untuk mulai mencatat sesi narik." }
+      : { href: "/cek-waras", label: checkIn.data ? "Lihat Cek Waras" : "Isi Cek Waras", title: "Cek Waras sebelum narik.", copy: "Catat tidur, kantuk, dan suasana hatimu hari ini." };
+
   const checkInStatus = checkIn.error ? "Status belum bisa dimuat" : checkIn.data ? "Isian tersimpan" : "Belum diisi";
 
   return (
@@ -87,7 +100,7 @@ async function SignedInContent({ searchParams }: Pick<PageProps<"/beranda">, "se
       <main className={styles.content} id="beranda">
         <header className={styles.pageHeader}>
           <h1>Beranda</h1>
-          <time dateTime={dateInJakarta(now)}><Icon name="calendar" />{dateLabel.format(now)}</time>
+          <time dateTime={today}><Icon name="calendar" />{dateLabel.format(now)}</time>
         </header>
         {error === "keluar" && <p className={styles.alert} role="alert">Belum bisa keluar. Coba lagi.</p>}
 
@@ -96,10 +109,10 @@ async function SignedInContent({ searchParams }: Pick<PageProps<"/beranda">, "se
             <section className={styles.hero} aria-labelledby="cek-heading">
               <div className={styles.heroArt} aria-hidden="true"><span /></div>
               <div className={styles.heroCopy}>
-                <h2 id="cek-heading">Cek Waras<br />sebelum narik.</h2>
-                <p>Catat tidur, kantuk, dan suasana hatimu hari ini.</p>
-                <Link className={styles.cta} href="/cek-waras">
-                  {checkIn.data ? "Perbarui Cek Waras" : "Isi Cek Waras"}<Icon name="arrow" />
+                <h2 id="cek-heading">{action.title}</h2>
+                <p>{action.copy}</p>
+                <Link className={styles.cta} href={action.href}>
+                  {action.label}<Icon name="arrow" />
                 </Link>
               </div>
             </section>
@@ -136,6 +149,16 @@ async function SignedInContent({ searchParams }: Pick<PageProps<"/beranda">, "se
               <span className={styles.featureIcon} data-tone="teal"><Icon name="sun" /></span>
               <div><strong>Cek Waras</strong><p>{checkInStatus}</p></div>
             </div>
+
+            {checkIn.data && values && (
+              <div className="mt-4 grid gap-3">
+                <CheckInIndicators entry={checkIn.data} />
+                <p className="text-sm">{values.sleep} tidur · {values.sleepiness} · {values.mood}</p>
+                <Link href="/cek-waras" className="w-fit py-2 text-sm font-semibold underline">Lihat catatan Cek Waras</Link>
+              </div>
+            )}
+
+            <WeeklySummary supabase={supabase} userId={userId} today={today} />
 
             <h3>Alur narik</h3>
             <ol className={styles.timeline}>
