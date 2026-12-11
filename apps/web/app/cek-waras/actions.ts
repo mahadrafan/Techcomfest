@@ -77,6 +77,9 @@ export async function saveCheckIn(formData: FormData) {
 
   if (error) {
     if (isMissingCheckInColumns(error)) redirect("/cek-waras?ubah=1&status=skala-berubah");
+    if (error.code === "P0001" && error.message === "Health storage consent revoked") {
+      redirect("/cek-waras?ubah=1&status=persetujuan");
+    }
     console.error("Gagal menyimpan Cek Waras", error.code);
     redirect("/cek-waras?ubah=1&status=gagal");
   }
