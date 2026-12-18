@@ -27,7 +27,6 @@ Aplikasi menggunakan Next.js App Router, TypeScript, Tailwind CSS, dan Supabase.
 | [`apps/web`](apps/web) | Aplikasi web yang dijalankan dan dideploy. Halaman setelah login ada di `app/(app)`. |
 | [`model`](model) | Paket model lokal yang dipakai aplikasi, termasuk Jadwal Waras dan Prediksi Pikiran. |
 | [`supabase`](supabase) | Konfigurasi, migrasi database, dan pengujian SQL. |
-| [`versi-sam`](versi-sam) | Folder sumber UI Sam yang masih tersedia di repositori. |
 
 ## Menjalankan aplikasi secara lokal
 
