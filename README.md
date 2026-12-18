@@ -80,11 +80,4 @@ Jalankan `npm.cmd run lint` dan `npm.cmd run build` dari `apps/web`. Jalankan [u
 - **Job Jadwal Waras.** Endpoint `/api/jobs/jadwal-waras` membuat jadwal dan Prediksi Pikiran untuk besok. [`vercel.json`](apps/web/vercel.json) menjadwalkannya pukul 22.00 WIB (15.00 UTC). Untuk menguji job secara manual di deployment uji, gunakan header `Authorization: Bearer <CRON_SECRET>`.
 - **PHQ-4.** Fungsi server [`recordPhq4Scores`](apps/web/lib/profile/screenings.ts) menyimpan skor GAD-2, PHQ-2, dan hasil model jika tersedia. Database memeriksa persetujuan kesehatan dan membatasi satu catatan per 14 hari.
 
-## Deploy ke Vercel
 
-1. Pilih framework **Next.js** dan atur **Root Directory** ke `apps/web`. Sertakan file sumber di luar Root Directory agar dependensi lokal dari `model/packages/models` tersedia saat build.
-2. Isi variabel environment yang diperlukan di pengaturan proyek Vercel. Untuk job malam, isi `SUPABASE_SERVICE_ROLE_KEY` dan `CRON_SECRET` pada environment Production.
-3. Jika Supabase memakai konfirmasi email, atur **Site URL** dan tambahkan URL redirect `<APP_URL>/auth/callback` di **Authentication → URL Configuration**. Tambahkan `http://127.0.0.1:3000/auth/callback` jika tim juga memakai proyek itu dari localhost. Untuk mengirim konfirmasi ke alamat di luar tim proyek Supabase, konfigurasi custom SMTP.
-4. Ulangi uji pendaftaran, login, Cek Waras, dan Jadwal Waras pada URL hasil deploy.
-
-[Panduan Supabase lokal](https://supabase.com/docs/guides/local-development) · [Pengaturan redirect](https://supabase.com/docs/guides/auth/redirect-urls) · [Pengaturan SMTP](https://supabase.com/docs/guides/auth/auth-smtp) · [Panduan deployment Vercel](https://vercel.com/docs/git)
